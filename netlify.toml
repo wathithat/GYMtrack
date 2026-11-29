@@ -1,0 +1,6 @@
+# On Netlify, Nitro auto-selects its `netlify` preset: static assets are written to
+# `dist/` and the SSR handler to `.netlify/functions-internal/`. (`dist/client` is only
+# produced by Lovable's own Cloudflare build, so it must not be used as the publish dir here.)
+[build]
+  command = "bun run build"
+  publish = "dist"
