@@ -16,6 +16,13 @@ import { WorkoutProvider } from "../lib/workout-store";
 import { BottomNav } from "../components/workout/BottomNav";
 import { RestTimerBar } from "../components/workout/RestTimerBar";
 
+// PWA assets live in /public. Adjust these paths if your files are named differently.
+const MANIFEST_HREF = "/manifest.webmanifest";
+const ICON_192 = "/icons/icon-192.png";
+const ICON_512 = "/icons/icon-512.png";
+const APPLE_TOUCH_ICON = "/icons/apple-touch-icon.png"; // 180×180, opaque background
+const THEME_COLOR = "#2563EB";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -78,7 +85,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
@@ -92,6 +98,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      // PWA / installed-app behaviour
+      { name: "application-name", content: "Liftlog" },
+      { name: "theme-color", content: THEME_COLOR },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "Liftlog" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "format-detection", content: "telephone=no" },
     ],
     links: [
       {
@@ -99,8 +113,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
+      { rel: "manifest", href: MANIFEST_HREF },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: ICON_192, type: "image/png", sizes: "192x192" },
+      { rel: "icon", href: ICON_512, type: "image/png", sizes: "512x512" },
+      { rel: "apple-touch-icon", href: APPLE_TOUCH_ICON, sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
